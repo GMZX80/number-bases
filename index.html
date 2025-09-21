@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Number Bases — gentle intro</title>
+  <style>
+    :root{
+      --bg:#0b1020; --card:#121a33; --ink:#eaf2ff; --muted:#a9b8d6; --accent:#7cc4ff;
+      --ok:#8ef6b1; --warn:#ffd27c; --bad:#ff9aa2; --shadow:0 10px 30px rgba(0,0,0,.35); --radius:18px;
+    }
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;line-height:1.55}
+    a{color:var(--accent)}
+    header{padding:28px 16px 8px;position:sticky;top:0;background:linear-gradient(180deg,var(--bg),rgba(11,16,32,.85) 40%,rgba(11,16,32,.6) 100%);backdrop-filter:blur(6px);z-index:50}
+    .wrap{max-width:1100px;margin:0 auto;padding:0 14px}
+    h1{font-size:clamp(1.6rem,2.2vw,2.1rem);margin:.2rem 0 0.5rem}
+    .sub{color:var(--muted);font-size:.98rem}
+    nav{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:10px}
+    nav a{padding:8px 12px;border:1px solid rgba(255,255,255,.12);border-radius:999px;text-decoration:none;color:var(--ink)}
+
+    main{padding:18px 0 60px}
+    section{margin:28px 0;padding:22px;background:var(--card);border-radius:var(--radius);box-shadow:var(--shadow)}
+    h2{margin:0 0 12px;font-size:1.3rem}
+    h3{margin:18px 0 8px;font-size:1.05rem;color:var(--accent)}
+    p{margin:.4rem 0;color:#dfe7ff}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+    .card{background:#0f1630;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px}
+    .muted{color:var(--muted)}
+    .tag{display:inline-block;padding:6px 10px;border-radius:999px;margin:2px 4px 2px 0;font-size:.86rem;border:1px solid rgba(255,255,255,.18)}
+    .tag.ok{background:rgba(142,246,177,.15);border-color:rgba(142,246,177,.35)}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+    input[type="number"], input[type="text"], select{background:#0a0f22;color:var(--ink);border:1px solid rgba(255,255,255,.18);padding:10px;border-radius:10px;width:100%;box-sizing:border-box}
+    button{background:linear-gradient(180deg,#2a67ff,#3bb0ff);color:white;border:none;padding:10px 14px;border-radius:12px;cursor:pointer;box-shadow:0 8px 14px rgba(0,0,0,.3)}
+    button.secondary{background:#1a2344}
+
+    .quiz .q{margin:8px 0 14px}
+    .quiz .opt{margin:6px 0;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);cursor:pointer}
+    .quiz .opt.correct{border-color:rgba(142,246,177,.7);background:rgba(142,246,177,.12)}
+    .quiz .opt.wrong{border-color:rgba(255,154,162,.6);background:rgba(255,154,162,.1)}
+    .score{font-weight:700}
+
+    .mono{font-family:ui-monospace,Consolas,Menlo,monospace}
+    details{background:#0f1630;padding:10px;border-radius:12px;margin-top:10px}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Number Bases — a gentle introduction</h1>
+      <div class="sub">Decimal (base‑10), Binary (base‑2), Octal (base‑8), Hex (base‑16) — what they mean, how to convert, and why we use them.</div>
+      <nav>
+        <a href="#what">What is a base?</a>
+        <a href="#common">Common bases</a>
+        <a href="#convert-dec">Decimal → 2/8/16</a>
+        <a href="#convert-to-dec">2/8/16 → Decimal</a>
+        <a href="#why">Why useful?</a>
+        <a href="#quiz">Quiz</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="what">
+      <h2>1) What is a number base?</h2>
+      <p>In a base‑<em>b</em> system, each place is a power of <em>b</em>. The allowed digits are 0 up to <em>b−1</em>. For base‑10 (decimal), the places are 1, 10, 100, 1000… For base‑2 (binary), the places are 1, 2, 4, 8, 16…</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Place value (decimal)</h3>
+          <p class="mono">4725 (base 10)</p>
+          <p class="mono">= 4×10³ + 7×10² + 2×10¹ + 5×10⁰</p>
+        </div>
+        <div class="card">
+          <h3>Place value (binary)</h3>
+          <p class="mono">1101 (base 2)</p>
+          <p class="mono">= 1×2³ + 1×2² + 0×2¹ + 1×2⁰ = 13</p>
+        </div>
+      </div>
+      <p class="muted">Notation tip: we can write <span class="mono">1101₂</span> to remind ourselves that a number is in base‑2; <span class="mono">FF₁₆</span> means base‑16.</p>
+    </section>
+
+    <section id="common">
+      <h2>2) The common bases</h2>
+      <div class="grid">
+        <div class="card"><h3>Base‑10 (decimal)</h3><p>Everyday numbers. Digits 0–9. Places are powers of 10.</p></div>
+        <div class="card"><h3>Base‑2 (binary)</h3><p>Computers. Digits 0,1. Places are powers of 2. Example: <span class="mono">10110₂ = 22₁₀</span>.</p></div>
+        <div class="card"><h3>Base‑8 (octal)</h3><p>Digits 0–7. Bridges binary and hex (since 8 = 2³). Example: <span class="mono">57₈ = 47₁₀</span>.</p></div>
+        <div class="card"><h3>Base‑16 (hexadecimal)</h3><p>Digits 0–9 and A–F (A=10,…,F=15). Example: <span class="mono">FF₁₆ = 255₁₀</span>. Popular in computing (memory, colours).</p></div>
+      </div>
+    </section>
+
+    <section id="convert-dec">
+      <h2>3) Convert Decimal → Binary/Octal/Hex</h2>
+      <p><strong>Method:</strong> repeatedly divide by the new base, write down the remainder, then read the remainders backwards.</p>
+      <p><strong>Example:</strong> 13 in base‑2.<br>
+      13 ÷ 2 = 6 remainder 1<br>
+      6 ÷ 2 = 3 remainder 0<br>
+      3 ÷ 2 = 1 remainder 1<br>
+      1 ÷ 2 = 0 remainder 1<br>
+      Reading remainders backwards: <span class="mono">1101₂</span></p>
+      <div class="card">
+        <label class="muted" for="decIn">Decimal input (non‑negative integer):</label>
+        <input id="decIn" type="number" min="0" step="1" placeholder="e.g. 255" />
+        <div class="row" style="margin-top:10px">
+          <button id="toAll">Convert</button>
+          <button class="secondary" id="clearDec">Clear</button>
+        </div>
+        <div id="decOut" style="margin-top:10px"></div>
+      </div>
+      <details><summary>Worked example (decimal → octal)</summary>
+        <p>Convert 45 to base‑8.</p>
+        <p class="mono">45 ÷ 8 = 5 remainder 5 → last digit is 5</p>
+        <p class="mono">5 ÷ 8 = 0 remainder 5 → next digit is 5</p>
+        <p>So 45₁₀ = <span class="mono">55₈</span>.</p>
+      </details>
+    </section>
+
+    <section id="convert-to-dec">
+      <h2>4) Convert Binary/Octal/Hex → Decimal</h2>
+      <p><strong>Method:</strong> multiply each digit by its place value and add them together.</p>
+      <p><strong>Example:</strong> <span class="mono">1101₂</span> = 1×8 + 1×4 + 0×2 + 1×1 = 13</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Binary → Decimal</h3>
+          <label class="muted" for="binIn">Binary (digits 0/1)</label>
+          <input id="binIn" type="text" placeholder="e.g. 1101" />
+          <div class="row" style="margin-top:10px">
+            <button id="binBtn">Convert</button>
+            <button class="secondary" id="binClr">Clear</button>
+          </div>
+          <div id="binOut" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <h3>Octal → Decimal</h3>
+          <label class="muted" for="octIn">Octal (digits 0–7)</label>
+          <input id="octIn" type="text" placeholder="e.g. 57" />
+          <div class="row" style="margin-top:10px">
+            <button id="octBtn">Convert</button>
+            <button class="secondary" id="octClr">Clear</button>
+          </div>
+          <div id="octOut" style="margin-top:10px"></div>
+        </div>
+        <div class="card">
+          <h3>Hex → Decimal</h3>
+          <label class="muted" for="hexIn">Hex (0–9, A–F)</label>
+          <input id="hexIn" type="text" placeholder="e.g. FF" />
+          <div class="row" style="margin-top:10px">
+            <button id="hexBtn">Convert</button>
+            <button class="secondary" id="hexClr">Clear</button>
+          </div>
+          <div id="hexOut" style="margin-top:10px"></div>
+        </div>
+      </div>
+      <details><summary>Worked examples</summary>
+        <p><span class="mono">57₈</span> = 5×8¹ + 7×8⁰ = 40+7 = 47₁₀</p>
+        <p><span class="mono">FF₁₆</span> = 15×16¹ + 15×16⁰ = 240+15 = 255₁₀</p>
+      </details>
+    </section>
+
+    <section id="why">
+      <h2>5) Why is this useful?</h2>
+      <ul>
+        <li>Binary underpins all digital computing.</li>
+        <li>Octal and Hex compactly represent binary (3 bits ↔ 1 oct digit; 4 bits ↔ 1 hex digit).</li>
+        <li>Hex is used in colour codes (e.g. #FF9900) and memory addresses.</li>
+      </ul>
+    </section>
+
+    <section id="quiz" class="quiz">
+      <h2>6) Quick quiz</h2>
+      <div class="card">
+        <div id="quizBox"></div>
+        <div class="row" style="margin-top:10px">
+          <button id="newQuiz">New quiz</button>
+          <span id="quizScore" class="score"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer class="wrap" style="text-align:center;color:var(--muted);padding:40px 0 60px">
+      Single‑file HTML/CSS/JS. Host directly on GitHub Pages.
+    </footer>
+  </main>
+
+  <script>
+    function tag(t,cls=''){return `<span class="tag ${cls}">${t}</span>`}
+    function decToBase(n,b){ if(n===0) return '0'; const digits='0123456789ABCDEF'; let x=n; let out=''; while(x>0){ const r=x%b; out=digits[r]+out; x=Math.floor(x/b);} return out; }
+    function baseToDec(str,b){ const digits='0123456789ABCDEF'; let s=(str||'').trim().toUpperCase(); if(!s) return {ok:false, reason:'Empty input'}; const valid = new RegExp(`^[${digits.slice(0,b)}]+$`); if(!valid.test(s)) return {ok:false, reason:`Use digits 0 to ${digits[b-1]} for base ${b}`}; let val=0; for(const ch of s){ val = val*b + digits.indexOf(ch); } return {ok:true, value:val}; }
+
+    document.getElementById('toAll').addEventListener('click',()=>{ const n=Number(document.getElementById('decIn').value); if(!Number.isInteger(n) || n<0){ document.getElementById('decOut').innerHTML=tag('Enter a non‑negative integer','warn'); return; } const bin=decToBase(n,2), oct=decToBase(n,8), hex=decToBase(n,16); document.getElementById('decOut').innerHTML=`<div>${tag('Binary (base‑2): '+bin,'ok')}</div><div style="margin-top:6px">${tag('Octal (base‑8): '+oct,'ok')}</div><div style="margin-top:6px">${tag('Hex (base‑16): '+hex,'ok')}</div>`; });
+    document.getElementById('clearDec').addEventListener('click',()=>{ document.getElementById('decIn').value=''; document.getElementById('decOut').innerHTML=''; });
+
+    document.getElementById('binBtn').addEventListener('click',()=>{ const res=baseToDec(document.getElementById('binIn').value,2); document.getElementById('binOut').innerHTML = res.ok? tag('Decimal: '+res.value,'ok') : tag('Error: '+res.reason,'bad'); });
+    document.getElementById('binClr').addEventListener('click',()=>{ document.getElementById('binIn').value=''; document.getElementById('binOut').innerHTML=''; });
+
+    document.getElementById('octBtn').addEventListener('click',()=>{ const res=baseToDec(document.getElementById('octIn').value,8); document.getElementById('octOut').innerHTML = res.ok? tag('Decimal: '+res.value,'ok') : tag('Error: '+res.reason,'bad'); });
+    document.getElementById('octClr').addEventListener('click',()=>{ document.getElementById('octIn').value=''; document.getElementById('octOut').innerHTML=''; });
+
+    document.getElementById('hexBtn').addEventListener('click',()=>{ const res=baseToDec(document.getElementById('hexIn').value,16); document.getElementById('hexOut').innerHTML = res.ok? tag('Decimal: '+res.value,'ok') : tag('Error: '+res.reason,'bad'); });
+    document.getElementById('hexClr').addEventListener('click',()=>{ document.getElementById('hexIn').value=''; document.getElementById('hexOut').innerHTML=''; });
+
+    const quizBox=document.getElementById('quizBox'); const quizScore=document.getElementById('quizScore');
+    function qBank(){
+      return [
+        {q:'What is 13 in binary?', opts:['1100','1101','1110','1011'], a:1},
+        {q:'What is 10110₂ in decimal?', opts:['20','21','22','23'], a:2},
+        {q:'Which is a valid hex digit?', opts:['G','H','J','F'], a:3},
+        {q:'Convert 57₈ to decimal.', opts:['45','46','47','48'], a:2},
+        {q:'Which base uses digits 0–7?', opts:['Binary','Octal','Decimal','Hex'], a:1},
+        {q:'What is 255 in hex?', opts:['EE','FF','F0','AA'], a:1},
+        {q:'How many bits per hex digit?', opts:['2','3','4','8'], a:2}
+      ];
+    }
+    function shuffle(arr){ for(let i=arr.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [arr[i],arr[j]]=[arr[j],arr[i]];} return arr; }
+    function newQuiz(){
+      const bank=shuffle(qBank()).slice(0,5);
+      let score=0,answered=0;
+      quizScore.textContent='';
+      quizBox.innerHTML='';
+      bank.forEach((item,idx)=>{
+        const div=document.createElement('div');
+        div.className='q';
+        div.innerHTML=`<div><strong>Q${idx+1}.</strong> ${item.q}</div>`+
+          item.opts.map((o,i)=>`<div class=\"opt\" data-i=\"${i}\">${o}</div>`).join('');
+        quizBox.appendChild(div);
+        div.querySelectorAll('.opt').forEach(opt=>{
+          opt.addEventListener('click',()=>{
+            if(opt.classList.contains('correct')||opt.classList.contains('wrong')) return;
+            const i=Number(opt.getAttribute('data-i'));
+            if(i===item.a){ opt.classList.add('correct'); score++; }
+            else opt.classList.add('wrong');
+            answered++;
+            if(answered===bank.length){ quizScore.textContent=`Score: ${score}/${bank.length}`; }
+          });
+        });
+      });
+    }
+    document.getElementById('newQuiz').addEventListener('click', newQuiz);
+    newQuiz();
+  </script>
+</body>
+</html>
